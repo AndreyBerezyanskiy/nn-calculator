@@ -5,11 +5,11 @@ import { FormEvent, useRef, useState } from "react";
 import { calculateCapital } from "@/lib/calculator";
 import type { CalculatorInput } from "@/types/calculator";
 
-const initialInput: CalculatorInput = {
-  currentCapital: 0,
-  monthlyInvestment: 300,
-  monthlyPassiveIncome: 1000,
-  annualReturnPercent: 10,
+const initialFormInput = {
+  currentCapital: "0",
+  monthlyInvestment: "300",
+  monthlyPassiveIncome: "1000",
+  annualReturnPercent: "10",
 };
 
 const advisorFacts = [
@@ -21,17 +21,23 @@ const advisorFacts = [
 ];
 
 export default function Home() {
-  const [input, setInput] = useState(initialInput);
+  const [input, setInput] = useState(initialFormInput);
   const [showResult, setShowResult] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  const result = calculateCapital(input);
+  const calculatorInput: CalculatorInput = {
+    currentCapital: toNumber(input.currentCapital),
+    monthlyInvestment: toNumber(input.monthlyInvestment),
+    monthlyPassiveIncome: toNumber(input.monthlyPassiveIncome),
+    annualReturnPercent: toNumber(input.annualReturnPercent),
+  };
+  const result = calculateCapital(calculatorInput);
 
   function updateInput(name: keyof CalculatorInput, value: string) {
     setInput((current) => ({
       ...current,
-      [name]: Number(value) || 0,
+      [name]: normalizeNumberInput(value),
     }));
   }
 
@@ -57,21 +63,22 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[1fr_220px] lg:items-start">
           <div>
             <p className="inline-flex rounded-full bg-[#10313a] px-5 py-2 text-sm font-bold text-[#39d6c0] sm:text-base">
-              NN Capital • Калькулятор фінансової свободи
+              NA Capital • Калькулятор фінансової цілі
             </p>
 
             <h1 className="mt-8 max-w-4xl text-4xl font-bold leading-tight tracking-normal text-[#f7f8fb] sm:text-5xl lg:text-6xl">
-              Порахуйте, скільки капіталу вам потрібно для фінансової свободи
+              Визначте, який капітал потрібен саме вам
             </h1>
 
             <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300 sm:text-2xl sm:leading-10">
-              Більшість людей ніколи не рахували, скільки капіталу їм справді
-              потрібно. Цей калькулятор покаже вашу цифру за 30 секунд.
+              Більшість людей інвестують без розуміння, до якої суми вони реально рухаються. <br />
+
+Цей калькулятор допоможе за кілька хвилин побачити вашу особисту фінансову ціль.
             </p>
 
             <div className="mt-7 rounded-2xl border border-[#d6b84d]/25 bg-[#1d2527] p-5 text-lg font-bold leading-8 text-[#d8b948]">
-              15+ років досвіду • 1000+ консультацій • понад 500 сімей уже
-              створюють капітал з NN Capital
+              Не просто про красиві цифри.
+Про чіткий план, реальний капітал і фінансову свободу, яка працює саме для вас
             </div>
           </div>
 
@@ -82,7 +89,7 @@ export default function Home() {
               width={320}
               height={320}
               priority
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[center_12%]"
             />
           </div>
         </div>
@@ -139,7 +146,8 @@ export default function Home() {
         )}
       </section>
 
-      {showResult && (
+      {/* #TODO: переписати текст CTA-блоку та знову показати секцію. */}
+      {showResult && false && (
         <>
           <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-white/10 bg-[#121d2d] px-5 py-8 sm:px-10 lg:px-14">
             <h2 className="text-3xl font-bold leading-tight text-[#d8b948] sm:text-4xl">
@@ -175,13 +183,14 @@ export default function Home() {
             </p>
           </section>
 
+          {/* #TODO: переписати текст блоку про фінансову консультантку та знову показати секцію. */}
           <section className="mx-auto mt-8 grid max-w-6xl gap-8 rounded-[28px] border border-white/10 bg-[#121d2d] px-5 py-8 sm:px-10 lg:grid-cols-[360px_1fr] lg:px-14">
             <Image
               src="/financial-advisor.jpg"
               alt="Фінансова консультантка NN Capital"
               width={720}
               height={900}
-              className="h-full max-h-[520px] w-full rounded-3xl object-cover"
+              className="h-[420px] w-full rounded-3xl object-cover object-[center_10%] sm:h-[520px] lg:h-full lg:max-h-[520px]"
             />
 
             <div>
@@ -216,15 +225,15 @@ function NumberField({
   onChange,
 }: {
   label: string;
-  value: number;
+  value: string;
   onChange: (value: string) => void;
 }) {
   return (
     <label className="block">
       <span className="text-xl leading-8 text-slate-100">{label}</span>
       <input
-        type="number"
-        min="0"
+        type="text"
+        inputMode="numeric"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         className="mt-3 h-16 w-full rounded-2xl border border-white/10 bg-[#07111f] px-5 text-2xl text-white outline-none transition placeholder:text-slate-500 focus:border-[#38d0b8] focus:ring-4 focus:ring-[#38d0b8]/15"
@@ -340,4 +349,18 @@ function formatYearsWord(years: number) {
   }
 
   return "років";
+}
+
+function normalizeNumberInput(value: string) {
+  const digitsOnly = value.replace(/\D/g, "");
+
+  if (digitsOnly === "") {
+    return "";
+  }
+
+  return digitsOnly.replace(/^0+(?=\d)/, "");
+}
+
+function toNumber(value: string) {
+  return Number(value) || 0;
 }
