@@ -58,31 +58,39 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#07111f] px-4 py-5 text-white sm:px-6 lg:px-8">
-      <section className="mx-auto max-w-6xl rounded-[28px] border border-white/10 bg-[#0b1422] px-5 py-8 shadow-2xl shadow-black/30 sm:rounded-[36px] sm:px-10 lg:px-14 lg:py-12">
+    <main className="min-h-screen bg-[#f2ebde] px-4 py-5 text-[#26331f] sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl rounded-[28px] border border-[#7b7f55]/45 bg-[#f7f0e4] px-5 py-8 shadow-2xl shadow-[#7b6a4e]/20 sm:rounded-[34px] sm:px-10 lg:px-14 lg:py-12">
+        <div className="mb-8 flex items-center gap-4 text-[#7b7f55]">
+          <span className="h-px flex-1 bg-[#7b7f55]/45" />
+          <span className="text-2xl">•</span>
+          <span className="text-3xl leading-none">⌁</span>
+          <span className="text-2xl">•</span>
+          <span className="h-px flex-1 bg-[#7b7f55]/45" />
+        </div>
+
         <div className="grid gap-8 lg:grid-cols-[1fr_220px] lg:items-start">
           <div>
-            <p className="inline-flex rounded-full bg-[#10313a] px-5 py-2 text-sm font-bold text-[#39d6c0] sm:text-base">
+            <p className="inline-flex rounded-xl bg-[#2f3d25] px-5 py-2 text-sm font-bold text-[#f7f0e4] shadow-sm sm:text-base">
               NA Capital • Калькулятор фінансової цілі
             </p>
 
-            <h1 className="mt-8 max-w-4xl text-4xl font-bold leading-tight tracking-normal text-[#f7f8fb] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-8 max-w-4xl text-4xl font-bold leading-tight tracking-normal text-[#26331f] sm:text-5xl lg:text-6xl">
               Визначте, який капітал потрібен саме вам
             </h1>
 
-            <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300 sm:text-2xl sm:leading-10">
+            <p className="mt-6 max-w-4xl text-lg leading-8 text-[#4e5943] sm:text-2xl sm:leading-10">
               Більшість людей інвестують без розуміння, до якої суми вони реально рухаються. <br />
 
 Цей калькулятор допоможе за кілька хвилин побачити вашу особисту фінансову ціль.
             </p>
 
-            <div className="mt-7 rounded-2xl border border-[#d6b84d]/25 bg-[#1d2527] p-5 text-lg font-bold leading-8 text-[#d8b948]">
+            <div className="mt-7 rounded-2xl border border-[#9a9b71]/45 bg-[#ece5d4] p-5 text-lg font-bold leading-8 text-[#4c5b31]">
               Не просто про красиві цифри.
 Про чіткий план, реальний капітал і фінансову свободу, яка працює саме для вас
             </div>
           </div>
 
-          <div className="mx-auto h-40 w-40 overflow-hidden rounded-full border-2 border-[#9b873d] bg-slate-900 lg:mt-28 lg:h-44 lg:w-44">
+          <div className="mx-auto h-40 w-40 overflow-hidden rounded-full border-2 border-[#7b7f55] bg-[#e4dcc9] shadow-lg shadow-[#7b6a4e]/20 lg:mt-28 lg:h-44 lg:w-44">
             <Image
               src="/financial-advisor.jpg"
               alt="Фінансова консультантка NN Capital"
@@ -119,7 +127,7 @@ export default function Home() {
           <button
             type="button"
             onClick={showCalculation}
-            className="mt-4 w-full rounded-2xl bg-[#d8b948] px-6 py-6 text-xl font-bold text-[#07111f] transition hover:bg-[#efcf5a] focus:outline-none focus:ring-4 focus:ring-[#39d6c0]/70 sm:text-2xl"
+            className="mt-4 w-full rounded-2xl bg-[#2f3d25] px-6 py-6 text-xl font-bold text-[#f7f0e4] transition hover:bg-[#445834] focus:outline-none focus:ring-4 focus:ring-[#9a9b71]/60 sm:text-2xl"
           >
             Дізнатися свою цифру
           </button>
@@ -127,7 +135,7 @@ export default function Home() {
 
         {showResult && (
           <section ref={resultRef} className="scroll-mt-6 mt-9">
-            <h2 className="text-3xl font-bold leading-tight text-[#d8b948]">
+            <h2 className="text-3xl font-bold leading-tight text-[#4c5b31]">
               Орієнтовний розрахунок вашого капіталу
             </h2>
 
@@ -138,7 +146,7 @@ export default function Home() {
               <ResultCard title="Орієнтовний термін" value={formatTerm(result.monthsToGoal)} />
             </div>
 
-            <p className="mt-6 text-lg leading-8 text-slate-300">
+            <p className="mt-6 text-lg leading-8 text-[#4e5943]">
               Розрахунок базується на моделі орієнтовного пасивного доходу з
               частковим використанням доходу та капіталу.
             </p>
@@ -149,20 +157,20 @@ export default function Home() {
       {/* #TODO: переписати текст CTA-блоку та знову показати секцію. */}
       {showResult && false && (
         <>
-          <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-white/10 bg-[#121d2d] px-5 py-8 sm:px-10 lg:px-14">
-            <h2 className="text-3xl font-bold leading-tight text-[#d8b948] sm:text-4xl">
+          <section className="mx-auto mt-8 max-w-6xl rounded-[28px] border border-[#7b7f55]/35 bg-[#f7f0e4] px-5 py-8 sm:px-10 lg:px-14">
+            <h2 className="text-3xl font-bold leading-tight text-[#4c5b31] sm:text-4xl">
               Ваш розрахунок — це лише перший крок
             </h2>
-            <p className="mt-5 max-w-5xl text-lg leading-8 text-slate-300 sm:text-2xl sm:leading-10">
+            <p className="mt-5 max-w-5xl text-lg leading-8 text-[#4e5943] sm:text-2xl sm:leading-10">
               Тепер важливо зрозуміти, як ці цифри застосувати саме до вашої
               ситуації: доходу, сім’ї, цілей, ризик-профілю та реального
               горизонту інвестування.
             </p>
 
-            <h3 className="mt-9 text-3xl font-bold text-[#d8b948]">
+            <h3 className="mt-9 text-3xl font-bold text-[#4c5b31]">
               Що ви отримаєте на персональному розборі?
             </h3>
-            <ul className="mt-5 space-y-4 text-lg leading-8 text-slate-100 sm:text-xl">
+            <ul className="mt-5 space-y-4 text-lg leading-8 text-[#26331f] sm:text-xl">
               <li>✓ визначимо вашу поточну фінансову точку А</li>
               <li>✓ порахуємо потрібний капітал саме під ваші цілі</li>
               <li>✓ покажемо можливий щомісячний внесок</li>
@@ -172,19 +180,19 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="mt-8 w-full rounded-2xl bg-[#38d0b8] px-6 py-6 text-xl font-bold text-[#07111f] transition hover:bg-[#49e2cb] focus:outline-none focus:ring-4 focus:ring-[#d8b948]/60 sm:text-2xl"
+              className="mt-8 w-full rounded-2xl bg-[#2f3d25] px-6 py-6 text-xl font-bold text-[#f7f0e4] transition hover:bg-[#445834] focus:outline-none focus:ring-4 focus:ring-[#9a9b71]/60 sm:text-2xl"
             >
               Записатися на безкоштовний персональний розбір
             </button>
 
-            <p className="mt-5 text-base leading-7 text-slate-400">
+            <p className="mt-5 text-base leading-7 text-[#6f7358]">
               Розбір не є інвестиційною рекомендацією. Це освітній фінансовий
               аналіз вашої ситуації.
             </p>
           </section>
 
           {/* #TODO: переписати текст блоку про фінансову консультантку та знову показати секцію. */}
-          <section className="mx-auto mt-8 grid max-w-6xl gap-8 rounded-[28px] border border-white/10 bg-[#121d2d] px-5 py-8 sm:px-10 lg:grid-cols-[360px_1fr] lg:px-14">
+          <section className="mx-auto mt-8 grid max-w-6xl gap-8 rounded-[28px] border border-[#7b7f55]/35 bg-[#f7f0e4] px-5 py-8 sm:px-10 lg:grid-cols-[360px_1fr] lg:px-14">
             <Image
               src="/financial-advisor.jpg"
               alt="Фінансова консультантка NN Capital"
@@ -194,17 +202,17 @@ export default function Home() {
             />
 
             <div>
-              <h2 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
+              <h2 className="text-4xl font-bold leading-tight text-[#26331f] sm:text-5xl">
                 Хто допоможе побудувати ваш фінансовий маршрут
               </h2>
-              <p className="mt-5 text-3xl font-bold text-[#d8b948]">
+              <p className="mt-5 text-3xl font-bold text-[#4c5b31]">
                 Фінансова консультантка NN Capital
               </p>
-              <p className="mt-5 text-xl leading-9 text-slate-300">
+              <p className="mt-5 text-xl leading-9 text-[#4e5943]">
                 Консультантка з досвідом у сфері особистих фінансів,
                 інвестування та створення капіталу.
               </p>
-              <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-8 text-slate-100">
+              <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-8 text-[#26331f]">
                 {advisorFacts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}
@@ -230,13 +238,13 @@ function NumberField({
 }) {
   return (
     <label className="block">
-      <span className="text-xl leading-8 text-slate-100">{label}</span>
+      <span className="text-xl leading-8 text-[#26331f]">{label}</span>
       <input
         type="text"
         inputMode="numeric"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-3 h-16 w-full rounded-2xl border border-white/10 bg-[#07111f] px-5 text-2xl text-white outline-none transition placeholder:text-slate-500 focus:border-[#38d0b8] focus:ring-4 focus:ring-[#38d0b8]/15"
+        className="mt-3 h-16 w-full rounded-2xl border border-[#9a9b71]/45 bg-[#fffaf0] px-5 text-2xl text-[#26331f] outline-none transition placeholder:text-[#8a846f] focus:border-[#4c5b31] focus:ring-4 focus:ring-[#9a9b71]/20"
       />
     </label>
   );
@@ -244,23 +252,23 @@ function NumberField({
 
 function ResultCard({ title, value }: { title: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-[#38d0b8]/25 bg-[#0d2a31] p-6">
-      <p className="text-lg text-slate-400">{title}</p>
-      <p className="mt-3 text-4xl font-bold text-white">{value}</p>
+    <div className="rounded-3xl border border-[#7b7f55]/35 bg-[#ece5d4] p-6 shadow-sm shadow-[#7b6a4e]/10">
+      <p className="text-lg text-[#6f7358]">{title}</p>
+      <p className="mt-3 text-4xl font-bold text-[#26331f]">{value}</p>
     </div>
   );
 }
 
 function LeadModal({ onClose }: { onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 px-4 py-6">
-      <div className="w-full max-w-3xl rounded-[28px] border border-[#d8b948]/30 bg-[#0b1422] p-6 shadow-2xl sm:p-10">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#26331f]/65 px-4 py-6">
+      <div className="w-full max-w-3xl rounded-[28px] border border-[#7b7f55]/45 bg-[#f7f0e4] p-6 shadow-2xl shadow-[#2f2a1c]/25 sm:p-10">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-4xl font-bold leading-tight text-[#d8b948] sm:text-5xl">
+            <h2 className="text-4xl font-bold leading-tight text-[#4c5b31] sm:text-5xl">
               Запис на безкоштовний персональний розбір
             </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">
+            <p className="mt-4 text-lg leading-8 text-[#4e5943]">
               Залиште контакти, і ми зв’яжемося з вами, щоб уточнити ситуацію
               та підібрати зручний час.
             </p>
@@ -269,7 +277,7 @@ function LeadModal({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Закрити форму"
-            className="h-11 w-11 shrink-0 rounded-full border border-white/15 text-2xl text-white hover:bg-white/10"
+            className="h-11 w-11 shrink-0 rounded-full border border-[#7b7f55]/35 text-2xl text-[#26331f] hover:bg-[#ece5d4]"
           >
             ×
           </button>
@@ -282,13 +290,13 @@ function LeadModal({ onClose }: { onClose: () => void }) {
 
           <button
             type="submit"
-            className="w-full rounded-2xl bg-[#63d5bd] px-6 py-5 text-xl font-bold text-[#07111f] transition hover:bg-[#75e6ce]"
+            className="w-full rounded-2xl bg-[#2f3d25] px-6 py-5 text-xl font-bold text-[#f7f0e4] transition hover:bg-[#445834]"
           >
             Залишити заявку
           </button>
         </form>
 
-        <p className="mt-7 text-center text-lg text-slate-300">
+        <p className="mt-7 text-center text-lg text-[#4e5943]">
           Це безкоштовно і ні до чого вас не зобов’язує
         </p>
       </div>
@@ -299,11 +307,11 @@ function LeadModal({ onClose }: { onClose: () => void }) {
 function TextField({ label, placeholder }: { label: string; placeholder: string }) {
   return (
     <label className="block">
-      <span className="text-xl text-slate-100">{label}</span>
+      <span className="text-xl text-[#26331f]">{label}</span>
       <input
         type="text"
         placeholder={placeholder}
-        className="mt-3 h-16 w-full rounded-2xl border border-white/10 bg-[#07111f] px-5 text-xl text-white outline-none transition placeholder:text-slate-500 focus:border-[#38d0b8] focus:ring-4 focus:ring-[#38d0b8]/15"
+        className="mt-3 h-16 w-full rounded-2xl border border-[#9a9b71]/45 bg-[#fffaf0] px-5 text-xl text-[#26331f] outline-none transition placeholder:text-[#8a846f] focus:border-[#4c5b31] focus:ring-4 focus:ring-[#9a9b71]/20"
       />
     </label>
   );
