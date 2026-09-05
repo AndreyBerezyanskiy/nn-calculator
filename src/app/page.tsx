@@ -222,8 +222,80 @@ export default function Home() {
         </>
       )}
 
+      <section className="mx-auto mt-8 w-full max-w-6xl rounded-[28px] border border-[#7b7f55]/35 bg-[#f7f0e4] px-5 py-8 shadow-lg shadow-[#7b6a4e]/10 sm:px-10 sm:py-10 lg:px-14">
+        <p className="text-xl leading-8 text-[#4e5943] sm:text-2xl sm:leading-10">
+          Хочете зрозуміти, як сформувати такий капітал саме у вашій ситуації
+          та які інвестиційні інструменти можуть допомогти вам досягти цієї
+          цілі? Напишіть мені в Telegram для консультації або переходьте в
+          Instagram — там я регулярно ділюся практичними кроками про гроші,
+          капітал та інвестиції.
+        </p>
+
+        <div className="mt-7 grid gap-3 sm:grid-cols-2">
+          <SocialLink
+            href="https://t.me/natalia_nizhnik"
+            label="Telegram"
+            icon={<TelegramIcon />}
+          />
+          <SocialLink
+            href="https://www.instagram.com/nataliia_nizhnyk?igsi=OG52bmExMDV5MDM2&utm_source=qr"
+            label="Instagram"
+            icon={<InstagramIcon />}
+          />
+        </div>
+      </section>
+
       {isModalOpen && <LeadModal onClose={() => setIsModalOpen(false)} />}
     </main>
+  );
+}
+
+function SocialLink({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex min-h-16 items-center justify-center gap-3 rounded-2xl border border-[#7b7f55]/55 bg-[#ece5d4] px-6 py-4 text-lg font-bold text-[#26331f] transition hover:bg-[#e2dac7] focus:outline-none focus:ring-4 focus:ring-[#9a9b71]/40"
+    >
+      {icon}
+      {label}
+    </a>
+  );
+}
+
+function TelegramIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-6 w-6 fill-current"
+    >
+      <path d="M21.7 3.3a1.1 1.1 0 0 0-1.12-.19L2.7 10.02a1.08 1.08 0 0 0 .08 2.04l4.51 1.48 1.77 5.54a1.08 1.08 0 0 0 1.82.42l2.54-2.62 4.57 3.35a1.08 1.08 0 0 0 1.69-.65l2.4-15.25a1.1 1.1 0 0 0-.38-1.03ZM9.25 13l8.69-5.43-6.8 7.07-.74 2.53L9.25 13Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-6 w-6 fill-none stroke-current"
+      strokeWidth="2"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+    </svg>
   );
 }
 
